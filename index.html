@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A simple text cleaning and search utility.">
+  <title>ClearText — Text Cleaning & Search</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">C</span><span>clear<span class="brand-light">text</span></span></a>
+    <div class="top-note"><span class="live-dot"></span> TEXT TOOLKIT <span class="top-divider">/</span> PYTHON POWERED</div>
+  </header>
+
+  <main class="shell">
+    <section class="hero"
+      <div class="eyebrow"><span class="eyebrow-line"></span> NANDANI'S TEXT, REFINED</div>
+      <h1>Make every word<br><span>work better.</span></h1>
+      <p class="hero-copy">Clean messy text, find what matters, and understand your content — all in one calm, focused workspace.</p>
+    </section>
+
+    <section class="workspace">
+      <div class="section-heading">
+        <div><div class="section-kicker">01 — WORKSPACE</div><h2>Text editor</h2></div>
+        <button class="text-button" id="clearBtn" type="button">Clear all <span>↗</span></button>
+      </div>
+
+      <div class="editor-grid">
+        <div class="panel input-panel">
+          <div class="panel-head"><div><span class="panel-dot"></span> SOURCE TEXT</div><span class="subtle-label">PASTE OR TYPE</span></div>
+          <textarea id="sourceText" spellcheck="false" placeholder="Paste your text here…&#10;&#10;Try text with   extra spaces,&#10;uneven line breaks, or MIXED case."></textarea>
+          <div class="panel-foot"><span id="inputCount">0 characters</span><span>INPUT</span></div>
+        </div>
+        <div class="panel output-panel">
+          <div class="panel-head"><div><span class="panel-dot output-dot"></span> CLEANED RESULT</div><span class="subtle-label">LIVE OUTPUT</span></div>
+          <textarea id="outputText" readonly placeholder="Your refined text will appear here…"></textarea>
+          <div class="panel-foot"><span id="outputCount">0 characters</span><div class="result-actions"><button class="copy-button" id="copyBtn" type="button">Copy result ↗</button><button class="download-button" id="downloadBtn" type="button">Download .txt ↓</button></div></div>
+        </div>
+      </div>
+
+      <div class="controls-panel">
+        <div class="control-group">
+          <label for="caseMode">CASE FORMATTING</label>
+          <select id="caseMode"><option value="preserve">Keep original case</option><option value="lower">lowercase</option><option value="upper">UPPERCASE</option><option value="title">Title Case</option></select>
+        </div>
+        <label class="check-control"><input type="checkbox" id="removeBlank"><span class="fake-check"></span><span><b>Remove blank lines</b><small>Keep the text compact</small></span></label>
+        <button class="primary-button" id="cleanBtn" type="button"><span>✦</span> Clean my text <span class="button-arrow">→</span></button>
+      </div>
+      <div class="extra-options">
+        <div class="options-title">MORE CLEANING OPTIONS</div>
+        <label><input type="checkbox" id="removeTags"> Remove HTML tags</label>
+        <label><input type="checkbox" id="removeEmojis"> Remove emojis</label>
+        <label><input type="checkbox" id="removeUrls"> Remove URLs</label>
+        <label><input type="checkbox" id="removeSpecial"> Remove special symbols</label>
+      </div>
+      <p class="status" id="cleanStatus" aria-live="polite"></p>
+    </section>
+
+    <section class="insights">
+      <div class="section-heading compact-heading"><div><div class="section-kicker">02 — QUICK OVERVIEW</div><h2>Text insights</h2></div><span class="muted-caption">BASED ON CLEANED RESULT</span></div>
+      <div class="stats-grid">
+        <div class="stat-card"><span class="stat-label">WORDS</span><strong id="wordsStat">0</strong><span class="stat-foot">Total word count</span></div>
+        <div class="stat-card"><span class="stat-label">CHARACTERS</span><strong id="charsStat">0</strong><span class="stat-foot">Including spaces</span></div>
+        <div class="stat-card"><span class="stat-label">LETTERS</span><strong id="lettersStat">0</strong><span class="stat-foot">Alphabetic characters</span></div>
+        <div class="stat-card"><span class="stat-label">VOWELS</span><strong id="vowelsStat">0</strong><span class="stat-foot">A, E, I, O, U</span></div>
+        <div class="stat-card"><span class="stat-label">CONSONANTS</span><strong id="consonantsStat">0</strong><span class="stat-foot">Other English letters</span></div>
+        <div class="stat-card"><span class="stat-label">LINES</span><strong id="linesStat">0</strong><span class="stat-foot">Non-empty text lines</span></div>
+      </div>
+    </section>
+
+    <section class="search-section">
+      <div class="section-heading compact-heading"><div><div class="section-kicker">03 — FIND ANYTHING</div><h2>Search your text</h2></div><span class="muted-caption">FAST & PRECISE</span></div>
+      <div class="search-card">
+        <div class="search-row"><div class="search-input-wrap"><span class="search-icon">⌕</span><input id="searchQuery" type="text" placeholder="Enter a word or phrase…"></div><button class="search-button" id="searchBtn" type="button">Search <span>→</span></button></div>
+        <div class="search-options"><label><input type="checkbox" id="caseSensitive"> Case sensitive</label><label><input type="checkbox" id="wholeWord"> Match whole word</label><span id="searchResult" aria-live="polite">Ready when you are.</span></div>
+      </div>
+    </section>
+
+    <footer><span class="footer-brand">cleartext<span>.</span></span><span>Thoughtful text processing, made simple.</span><span>HTML · CSS · JS · PYTHON</span></footer>
+  </main>
+  <script src="/static/script.js"></script>
+</body>
+</html>
