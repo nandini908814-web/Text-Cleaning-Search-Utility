@@ -46,6 +46,7 @@ text-cleaning-search-utility/
    py app.py
    ```
 8. Open **http://127.0.0.1:5000** in your browser.
+9. 🌐website's live URL https://text-cleaning-search-utility.onrender.com
 
 > Do not open `index.html` directly or use Live Server for the full application. The page calls the Python Flask API, so start `app.py` and open the local Flask address.
 
