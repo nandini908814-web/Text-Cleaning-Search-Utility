@@ -102,6 +102,12 @@ def api_search():
         positions=[{"start": m.start(), "end": m.end()} for m in matches],
         message=(f'Found {len(matches)} match{"es" if len(matches) != 1 else ""}.' if matches else "No matches found.")
     )
-
+@app.route('/sitemap.xml')
+def sitemap():
+    return send_from_directory(
+        app.root_path,
+        'sitemap.xml',
+        mimetype='application/xml'
+    )
 if __name__ == "__main__":
     app.run(debug=True)
